@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anıl Pomodoro Pro</title>
+  <meta name="theme-color" content="#1e293b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Anıl Pomo">
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192x192.png">
+  <link rel="icon" type="image/png" href="icon-512x512.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Dil Seçici -->
+  <div class="language-selector">
+    <select id="languageSelect" onchange="changeLanguage()">
+      <option value="tr">TR</option>
+      <option value="en">EN</option>
+    </select>
+  </div>
+
+  <!-- Ana İçerik -->
+  <div class="app-container">
+    <!-- Timer Sekmesi -->
+    <div id="timer-tab" class="tab-content active">
+      <div class="container">
+        <div class="profile-selector">
+          <select id="activeProfile" onchange="loadProfile()">
+            <option value="varsayilan" data-key="defaultProfile">Varsayılan Mod</option>
+          </select>
+          <button onclick="createNewProfile()" class="small-btn">+</button>
+        </div>
+
+        <div class="mode-buttons">
+          <button onclick="setTimer('work')" data-mode="work" class="active" data-key="focus">Odaklan</button>
+          <button onclick="setTimer('short')" data-mode="short" data-key="shortBreak">Kısa Mola</button>
+          <button onclick="setTimer('long')" data-mode="long" data-key="longBreak">Uzun Mola</button>
+        </div>
+
+        <div id="timer">25:00</div>
+
+        <div class="controls">
+          <button id="start" class="main-btn" data-key="start">Başlat</button>
+          <button id="reset" class="link-btn" data-key="reset">Sıfırla</button>
+        </div>
+
+        <div class="extra-time">
+          <button onclick="addExtra(1)" data-key="extra1">+1 Dk</button>
+          <button onclick="addExtra(5)" data-key="extra5">+5 Dk</button>
+        </div>
+
+        <div class="settings">
+          <div class="input-group">
+            <label data-key="focusLabel">Odak</label>
+            <input type="number" id="workTime" value="25" onchange="saveProfileSettings()">
+          </div>
+          <div class="input-group">
+            <label data-key="shortBreakLabel">K. Mola</label>
+            <input type="number" id="shortBreak" value="5" onchange="saveProfileSettings()">
+          </div>
+          <div class="input-group">
+            <label data-key="longBreakLabel">U. Mola</label>
+            <input type="number" id="longBreak" value="15" onchange="saveProfileSettings()">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notlar Sekmesi -->
+    <div id="notes-tab" class="tab-content">
+      <div class="notes-container">
+        <h3 data-key="notesTitle">Çalışma Notlarım</h3>
+        <textarea id="workNotes" placeholder="Buraya not alabilirsin..." data-key="notesPlaceholder"></textarea>
+        <div class="notes-footer" data-key="autoSave">Otomatik kaydediliyor...</div>
+      </div>
+    </div>
+
+    <!-- Yapılacaklar Sekmesi -->
+    <div id="todo-tab" class="tab-content">
+      <div class="todo-container">
+        <div class="todo-header">
+          <h3 data-key="todoTitle">Yapılacaklar</h3>
+          <button onclick="clearTodo()" class="clear-btn" data-key="clear">Temizle</button>
+        </div>
+        <div class="todo-add">
+          <input type="text" id="todoInput" placeholder="Yeni görev ekle..." data-key="todoPlaceholder">
+          <button onclick="addTodo()" class="small-btn" data-key="add">Ekle</button>
+        </div>
+        <div id="todoList" class="todo-list"></div>
+      </div>
+    </div>
+
+    <!-- Geçmiş Sekmesi -->
+    <div id="stats-tab" class="tab-content">
+      <div class="stats-container">
+        <h3 data-key="statsTitle">Çalışma Geçmişi</h3>
+        <div id="statsList"></div>
+        <button onclick="clearStats()" class="clear-btn" data-key="clearHistory">Geçmişi Temizle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alt Navigasyon -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="timer">
+      <span class="nav-icon">⏱️</span>
+      <span class="nav-label" data-key="timerTab">Timer</span>
+    </button>
+    <button class="nav-btn" data-tab="notes">
+      <span class="nav-icon">📝</span>
+      <span class="nav-label" data-key="notesTab">Notlar</span>
+    </button>
+    <button class="nav-btn" data-tab="todo">
+      <span class="nav-icon">✅</span>
+      <span class="nav-label" data-key="todoTab">Yapılacak</span>
+    </button>
+    <button class="nav-btn" data-tab="stats">
+      <span class="nav-icon">📊</span>
+      <span class="nav-label" data-key="statsTab">Geçmiş</span>
+    </button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
